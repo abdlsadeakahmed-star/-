@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🇹🇷 الموسوعة التركية الشاملة</title>
+<style>
+:root {
+    --pri: #E30A17;
+    --priD: #B30812;
+    --sec: #2C3E50;
+    --bg: #F0F2F5;
+    --card: #FFFFFF;
+    --ok: #28a745;
+    --bad: #dc3545;
+    --gold: #f39c12;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+body { background: var(--bg); color: #333; min-height: 100vh; }
+
+header {
+    background: linear-gradient(135deg, var(--pri), var(--priD));
+    color: #fff; padding: 1.8rem 1rem; text-align: center;
+    box-shadow: 0 4px 15px rgba(227,10,23,0.3);
+}
+header h1 { font-size: 2.2rem; }
+header p { opacity: .9; margin-top: .3rem; }
+
+nav {
+    background: var(--card); box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    position: sticky; top: 0; z-index: 100;
+    display: flex; justify-content: center; flex-wrap: wrap; padding: .4rem;
+}
+nav button {
+    background: none; border: none; padding: .8rem 1rem; font-size: 1rem;
+    font-weight: 600; color: #888; cursor: pointer;
+    border-bottom: 3px solid transparent; transition: .3s;
+    display: flex; align-items: center; gap: .4rem; white-space: nowrap;
+}
+nav button:hover { color: var(--pri); background: #fef5f5; border-radius: 6px 6px 0 0; }
+nav button.active { color: var(--pri); border-bottom-color: var(--pri); }
+
+main { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
+
+.section { display: none; animation: fadeIn .4s; }
+.section.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Home */
+.hero-stats { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; justify-content: center; }
+.stat-card {
+    background: var(--card); padding: 1.5rem; border-radius: 12px; text-align: center;
+    flex: 1; min-width: 160px; box-shadow: 0 4px 12px rgba(0,0,0,.05);
+    border-top: 4px solid var(--pri);
+}
+.stat-card h3 { font-size: 2rem; color: var(--pri); }
+
+/* Grids */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.2rem; margin-top: 1.2rem; }
+
+/* Cards */
+.letter-card {
+    background: var(--card); padding: 1.2rem; border-radius: 10px; text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,.04); border: 1px solid #eee; transition: .3s; cursor: pointer;
+}
+.letter-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(227,10,23,.1); border-color: var(--pri); }
+.letter-card .big { font-size: 2.8rem; font-weight: 700; color: var(--pri); }
+.letter-card .pron { font-size: 1.1rem; color: var(--sec); font-weight: 600; margin: .3rem 0; }
+.letter-card .ex { font-size: .85rem; color: #777; background: #f9f9f9; padding: .4rem; border-radius: 5px; margin-top: .5rem; }
+
+.vocab-card { background: var(--card); border-radius: 10px; overflow: hidden; box-shadow: 0 3px 10px rgba(0,0,0,.04); }
+.vocab-card .top { background: var(--sec); color: #fff; padding: .8rem; font-size: 1.2rem; font-weight: 700; text-align: center; }
+.vocab-card .bot { padding: 1rem; text-align: center; font-size: 1.1rem; }
+
+/* Controls */
+.controls { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; margin-bottom: 1.2rem; }
+.controls input, .controls select {
+    padding: .7rem; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem; transition: .3s;
+}
+.controls input:focus, .controls select:focus { outline: none; border-color: var(--pri); }
+.controls input { flex: 1; min-width: 200px; }
+
+/* Conversations */
+.conv-card {
+    background: var(--card); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,.05); border-top: 4px solid var(--sec);
+}
+.conv-card h3 { color: var(--pri); text-align: center; margin-bottom: 1rem; padding-bottom: .5rem; border-bottom: 1px solid #eee; }
+.chat-line { display: flex; flex-direction: column; margin-bottom: .8rem; }
+.bubble { max-width: 80%; padding: .7rem 1rem; border-radius: 14px; }
+.bubble-a { background: #E8F5E9; align-self: flex-start; border-bottom-right-radius: 0; border: 1px solid #C8E6C9; }
+.bubble-b { background: #E3F2FD; align-self: flex-end; border-bottom-left-radius: 0; border: 1px solid #BBDEFB; }
+.bubble .tr { font-weight: 700; direction: ltr; display: inline-block; }
+.bubble .ar { color: #666; font-size: .9rem; margin-top: .2rem; }
+
+/* Grammar */
+.grammar-card {
+    background: var(--card); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.2rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,.05); border-right: 5px solid var(--pri);
+}
+.grammar-card h3 { color: var(--pri); margin-bottom: .8rem; font-size: 1.3rem; }
+
+/* ==================== */
+/*   QUIZ NEW DESIGN    */
+/* ==================== */
+.quiz-hub { max-width: 900px; margin: 0 auto; }
+
+.quiz-types {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem; margin-bottom: 1.5rem;
+}
+.quiz-type-card {
+    background: var(--card); border-radius: 14px; padding: 1.5rem; text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,.06); cursor: pointer; transition: .3s;
+    border: 3px solid transparent; position: relative; overflow: hidden;
+}
+.quiz-type-card:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(0,0,0,.1); }
+.quiz-type-card.active { border-color: var(--pri); background: #fff5f5; }
+.quiz-type-card .icon { font-size: 3rem; margin-bottom: .5rem; }
+.quiz-type-card h3 { color: var(--sec); font-size: 1.15rem; margin-bottom: .3rem; }
+.quiz-type-card p { color: #888; font-size: .85rem; }
+.quiz-type-card .badge {
+    position: absolute; top: 10px; left: 10px; background: var(--pri); color: #fff;
+    padding: .2rem .6rem; border-radius: 20px; font-size: .75rem; font-weight: 700;
+}
+
+/* Quiz Active Area */
+.quiz-area {
+    background: var(--card); border-radius: 16px; padding: 2rem;
+    box-shadow: 0 6px 20px rgba(0,0,0,.07); display: none;
+}
+.quiz-area.visible { display: block; animation: fadeIn .4s; }
+
+.quiz-header {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: .8rem; margin-bottom: 1.5rem;
+    padding-bottom: 1rem; border-bottom: 2px solid #f0f0f0;
+}
+.quiz-header .info { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+.chip {
+    padding: .4rem .8rem; border-radius: 20px; font-size: .85rem; font-weight: 600;
+}
+.chip-type { background: #fff3f3; color: var(--pri); }
+.chip-score { background: #e8f5e9; color: var(--ok); }
+.chip-q { background: #e3f2fd; color: #1976d2; }
+
+.progress-bar { width: 100%; height: 8px; background: #f0f0f0; border-radius: 99px; overflow: hidden; margin-bottom: 1.5rem; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--pri), var(--gold)); border-radius: 99px; transition: width .4s; width: 0%; }
+
+.q-text {
+    font-size: 1.25rem; font-weight: 700; color: var(--sec); line-height: 1.7;
+    margin-bottom: 1.5rem; padding: 1rem; background: #fafafa; border-radius: 10px;
+    border-right: 4px solid var(--pri);
+}
+
+.q-options { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+@media (max-width: 600px) { .q-options { grid-template-columns: 1fr; } }
+
+.q-opt {
+    padding: 1rem; border: 2px solid #e8e8e8; border-radius: 12px;
+    cursor: pointer; transition: .2s; background: #fff; font-size: 1.05rem;
+    display: flex; align-items: center; gap: .6rem; position: relative;
+}
+.q-opt:hover { border-color: var(--pri); background: #fffafa; transform: scale(1.01); }
+.q-opt .num {
+    width: 32px; height: 32px; border-radius: 50%; background: #f0f0f0;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; color: #888; font-size: .9rem; flex-shrink: 0;
+}
+.q-opt.correct { border-color: var(--ok); background: #d4edda; }
+.q-opt.correct .num { background: var(--ok); color: #fff; }
+.q-opt.wrong { border-color: var(--bad); background: #f8d7da; }
+.q-opt.wrong .num { background: var(--bad); color: #fff; }
+.q-opt.disabled { pointer-events: none; opacity: .85; }
+
+.q-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; flex-wrap: wrap; gap: .8rem; }
+.q-hint { color: #999; font-size: .9rem; }
+
+.btn {
+    padding: .7rem 1.5rem; border: none; border-radius: 10px; font-size: 1rem;
+    font-weight: 700; cursor: pointer; transition: .3s; display: inline-flex; align-items: center; gap: .4rem;
+}
+.btn-pri { background: var(--pri); color: #fff; }
+.btn-pri:hover { background: var(--priD); }
+.btn-pri:disabled { opacity: .4; cursor: not-allowed; }
+.btn-sec { background: var(--sec); color: #fff; }
+.btn-sec:hover { background: #1a252f; }
+.btn-outline { background: transparent; border: 2px solid var(--pri); color: var(--pri); }
+.btn-outline:hover { background: var(--pri); color: #fff; }
+
+/* Results */
+.result-screen { text-align: center; padding: 2rem; display: none; }
+.result-screen.visible { display: block; animation: fadeIn .5s; }
+.result-circle {
+    width: 160px; height: 160px; border-radius: 50%; margin: 0 auto 1.5rem;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 2.5rem; font-weight: 800; color: #fff;
+    box-shadow: 0 8px 25px rgba(0,0,0,.15);
+}
+.result-circle.excellent { background: linear-gradient(135deg, var(--ok), #20c997); }
+.result-circle.good { background: linear-gradient(135deg, var(--gold), #e67e22); }
+.result-circle.retry { background: linear-gradient(135deg, var(--bad), #c0392b); }
+.result-circle small { font-size: 1rem; font-weight: 400; opacity: .9; }
+.result-msg { font-size: 1.3rem; color: var(--sec); margin: .5rem 0 1.5rem; }
+.result-details { display: flex; justify-content: center; gap: 2rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.result-details .item { text-align: center; }
+.result-details .item .val { font-size: 1.8rem; font-weight: 800; }
+.result-details .item .lbl { font-size: .85rem; color: #888; }
+.result-details .item.correct-c .val { color: var(--ok); }
+.result-details .item.wrong-c .val { color: var(--bad); }
+
+@media (max-width: 768px) {
+    nav { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; }
+    nav button { font-size: .85rem; padding: .7rem; }
+    header h1 { font-size: 1.8rem; }
+    .bubble { max-width: 95%; }
+    .quiz-types { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>🇹🇷 الموسوعة التركية الشاملة</h1>
+    <p>تعلّم التركية بأسلوب تفاعلي احترافي من الصفر للاحتراف</p>
+</header>
+
+<nav id="mainNav">
+    <button class="active" data-target="home">🏠 الرئيسية</button>
+    <button data-target="alphabet">🔤 الحروف</button>
+    <button data-target="vocabulary">📚 المفردات</button>
+    <button data-target="conversations">💬 المحادثات</button>
+    <button data-target="grammar">✍️ القواعد</button>
+    <button data-target="quiz">🧠 الاختبارات</button>
+</nav>
+
+<main>
+    <!-- HOME -->
+    <section id="home" class="section active">
+        <h2>مرحباً بك 🌟 (Hoş Geldiniz)</h2>
+        <p style="margin-top:1rem;font-size:1.1rem;">موسوعة شاملة تضم الحروف والمفردات والقواعد والمحادثات واختبارات تفاعلية ذكية.</p>
+        <div class="hero-stats">
+            <div class="stat-card"><h3>29</h3><p>حرفاً</p></div>
+            <div class="stat-card"><h3>+200</h3><p>كلمة</p></div>
+            <div class="stat-card"><h3>25</h3><p>قاعدة</p></div>
+            <div class="stat-card"><h3>70</h3><p>سؤال اختبار</p></div>
+        </div>
+    </section>
+
+    <!-- ALPHABET -->
+    <section id="alphabet" class="section">
+        <h2>الأبجدية التركية 🔤</h2>
+        <div class="grid" id="alphaGrid"></div>
+    </section>
+
+    <!-- VOCABULARY -->
+    <section id="vocabulary" class="section">
+        <h2>المفردات 📚</h2>
+        <div class="controls">
+            <input type="text" id="searchInput" placeholder="ابحث بالعربية أو التركية...">
+            <select id="catFilter">
+                <option value="all">جميع الفئات</option>
+                <option value="greetings">التحيات 👋</option>
+                <option value="numbers">الأرقام 🔢</option>
+                <option value="family">العائلة 👨‍👩‍👧‍👦</option>
+                <option value="time">الوقت ⏰</option>
+                <option value="food">الطعام 🍔</option>
+                <option value="colors">الألوان 🎨</option>
+                <option value="body">الجسم 👁️</option>
+                <option value="jobs">المهن 💼</option>
+                <option value="feelings">المشاعر 😊</option>
+                <option value="places">الأماكن 🏛️</option>
+                <option value="common">شائعة ⭐</option>
+            </select>
+        </div>
+        <div class="grid" id="vocabGrid"></div>
+    </section>
+
+    <!-- CONVERSATIONS -->
+    <section id="conversations" class="section">
+        <h2>المحادثات اليومية 💬</h2>
+        <div id="convContainer"></div>
+    </section>
+
+    <!-- GRAMMAR -->
+    <section id="grammar" class="section">
+        <h2>القواعد ✍️</h2>
+        <div id="grammarContainer"></div>
+    </section>
+
+    <!-- QUIZ - NEW DESIGN -->
+    <section id="quiz" class="section">
+        <div class="quiz-hub">
+            <h2 style="text-align:center;margin-bottom:1.5rem;color:var(--pri);">🧠 الاختبارات التفاعلية الذكية</h2>
+
+            <!-- Type Selection Cards -->
+            <div class="quiz-types" id="quizTypes">
+                <div class="quiz-type-card" data-type="vocab">
+                    <div class="badge">25 سؤال</div>
+                    <div class="icon">📘</div>
+                    <h3>اختبار المفردات</h3>
+                    <p>اختبر حفظك للكلمات والمعاني</p>
+                </div>
+                <div class="quiz-type-card" data-type="conv">
+                    <div class="badge">20 سؤال</div>
+                    <div class="icon">💬</div>
+                    <h3>اختبار المحادثات</h3>
+                    <p>اختبر فهمك للمواقف اليومية</p>
+                </div>
+                <div class="quiz-type-card" data-type="grammar">
+                    <div class="badge">25 سؤال</div>
+                    <div class="icon">✍️</div>
+                    <h3>اختبار القواعد</h3>
+                    <p>اختبر إتقانك للقواعد النحوية</p>
+                </div>
+            </div>
+
+            <!-- Quiz Active Area -->
+            <div class="quiz-area" id="quizArea">
+                <div class="quiz-header">
+                    <div class="info">
+                        <span class="chip chip-type" id="chipType">📘 مفردات</span>
+                        <span class="chip chip-q" id="chipQ">سؤال 1/25</span>
+                    </div>
+                    <span class="chip chip-score" id="chipScore">✅ 0 صحيح</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+                <div class="q-text" id="qText"></div>
+                <div class="q-options" id="qOptions"></div>
+                <div class="q-footer">
+                    <span class="q-hint" id="qHint">اختر الإجابة الصحيحة</span>
+                    <div style="display:flex;gap:.5rem;">
+                        <button class="btn btn-outline" id="restartBtn">↻ إعادة</button>
+                        <button class="btn btn-pri" id="nextBtn" disabled>التالي ⏭️</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result Screen -->
+            <div class="result-screen" id="resultScreen">
+                <div class="result-circle" id="resultCircle">
+                    <span id="resultPct">0%</span>
+                    <small>النتيجة</small>
+                </div>
+                <div class="result-msg" id="resultMsg"></div>
+                <div class="result-details">
+                    <div class="item correct-c"><div class="val" id="rCorrect">0</div><div class="lbl">إجابة صحيحة ✅</div></div>
+                    <div class="item wrong-c"><div class="val" id="rWrong">0</div><div class="lbl">إجابة خاطئة ❌</div></div>
+                    <div class="item"><div class="val" id="rTotal">0</div><div class="lbl">إجمالي الأسئلة</div></div>
+                </div>
+                <div style="display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;">
+                    <button class="btn btn-pri" id="retryBtn">🔄 إعادة نفس الاختبار</button>
+                    <button class="btn btn-sec" id="backBtn">🏠 اختبار آخر</button>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script>
+// ===== DATA =====
+const alphaData = [
+    {tr:'A a',ar:'آ',ex:'Araba',exAr:'سيارة'},{tr:'B b',ar:'ب',ex:'Baba',exAr:'أب'},
+    {tr:'C c',ar:'ج',ex:'Cami',exAr:'مسجد'},{tr:'Ç ç',ar:'تش',ex:'Çay',exAr:'شاي'},
+    {tr:'D d',ar:'د',ex:'Ders',exAr:'درس'},{tr:'E e',ar:'إي',ex:'Ev',exAr:'بيت'},
+    {tr:'F f',ar:'ف',ex:'Fare',exAr:'فأر'},{tr:'G g',ar:'غ/ج',ex:'Gül',exAr:'وردة'},
+    {tr:'Ğ ğ',ar:'غ خفيفة',ex:'Dağ',exAr:'جبل'},{tr:'H h',ar:'هـ',ex:'Hava',exAr:'طقس'},
+    {tr:'I ı',ar:'إي ثقيلة',ex:'Işık',exAr:'ضوء'},{tr:'İ i',ar:'إي خفيفة',ex:'İş',exAr:'عمل'},
+    {tr:'J j',ar:'ج',ex:'Jeton',exAr:'عملة'},{tr:'K k',ar:'ك/ق',ex:'Kalem',exAr:'قلم'},
+    {tr:'L l',ar:'ل',ex:'Lale',exAr:'توليب'},{tr:'M m',ar:'م',ex:'Masa',exAr:'طاولة'},
+    {tr:'N n',ar:'ن',ex:'Nar',exAr:'رمان'},{tr:'O o',ar:'أو ثقيلة',ex:'Okul',exAr:'مدرسة'},
+    {tr:'Ö ö',ar:'أو مرققة',ex:'Öğrenci',exAr:'طالب'},{tr:'P p',ar:'پ',ex:'Para',exAr:'نقود'},
+    {tr:'R r',ar:'ر',ex:'Renk',exAr:'لون'},{tr:'S s',ar:'س',ex:'Su',exAr:'ماء'},
+    {tr:'Ş ş',ar:'ش',ex:'Şeker',exAr:'سكر'},{tr:'T t',ar:'ت/ط',ex:'Top',exAr:'كرة'},
+    {tr:'U u',ar:'أوو ثقيلة',ex:'Uçak',exAr:'طائرة'},{tr:'Ü ü',ar:'أوو مرققة',ex:'Üzüm',exAr:'عنب'},
+    {tr:'V v',ar:'ڤ',ex:'Var',exAr:'يوجد'},{tr:'Y y',ar:'ي',ex:'Yol',exAr:'طريق'},
+    {tr:'Z z',ar:'ز',ex:'Zaman',exAr:'وقت'}
+];
+
+const vocabData = [
+    {tr:'Merhaba',ar:'مرحباً',cat:'greetings'},{tr:'Günaydın',ar:'صباح الخير',cat:'greetings'},
+    {tr:'İyi akşamlar',ar:'مساء الخير',cat:'greetings'},{tr:'Nasılsın?',ar:'كيف حالك؟',cat:'greetings'},
+    {tr:'Teşekkür ederim',ar:'شكراً لك',cat:'greetings'},{tr:'Hoş geldin',ar:'أهلاً بك',cat:'greetings'},
+    {tr:'Güle güle',ar:'وداعاً',cat:'greetings'},{tr:'Hoşça kal',ar:'مع السلامة',cat:'greetings'},
+    {tr:'Bir',ar:'واحد',cat:'numbers'},{tr:'İki',ar:'اثنان',cat:'numbers'},
+    {tr:'Üç',ar:'ثلاثة',cat:'numbers'},{tr:'Dört',ar:'أربعة',cat:'numbers'},
+    {tr:'Beş',ar:'خمسة',cat:'numbers'},{tr:'On',ar:'عشرة',cat:'numbers'},
+    {tr:'Yüz',ar:'مئة',cat:'numbers'},{tr:'Bin',ar:'ألف',cat:'numbers'},
+    {tr:'Anne',ar:'أم',cat:'family'},{tr:'Baba',ar:'أب',cat:'family'},
+    {tr:'Kardeş',ar:'أخ/أخت',cat:'family'},{tr:'Dede',ar:'جد',cat:'family'},
+    {tr:'Nine',ar:'جدة',cat:'family'},{tr:'Amca',ar:'عم',cat:'family'},
+    {tr:'Bugün',ar:'اليوم',cat:'time'},{tr:'Yarın',ar:'غداً',cat:'time'},
+    {tr:'Dün',ar:'أمس',cat:'time'},{tr:'Sabah',ar:'صباح',cat:'time'},
+    {tr:'Akşam',ar:'مساء',cat:'time'},{tr:'Gece',ar:'ليل',cat:'time'},
+    {tr:'Su',ar:'ماء',cat:'food'},{tr:'Ekmek',ar:'خبز',cat:'food'},
+    {tr:'Et',ar:'لحم',cat:'food'},{tr:'Tavuk',ar:'دجاج',cat:'food'},
+    {tr:'Balık',ar:'سمك',cat:'food'},{tr:'Çay',ar:'شاي',cat:'food'},
+    {tr:'Kahve',ar:'قهوة',cat:'food'},{tr:'Peynir',ar:'جبن',cat:'food'},
+    {tr:'Kırmızı',ar:'أحمر',cat:'colors'},{tr:'Mavi',ar:'أزرق',cat:'colors'},
+    {tr:'Yeşil',ar:'أخضر',cat:'colors'},{tr:'Sarı',ar:'أصفر',cat:'colors'},
+    {tr:'Siyah',ar:'أسود',cat:'colors'},{tr:'Beyaz',ar:'أبيض',cat:'colors'},
+    {tr:'Göz',ar:'عين',cat:'body'},{tr:'Kulak',ar:'أذن',cat:'body'},
+    {tr:'El',ar:'يد',cat:'body'},{tr:'Ayak',ar:'قدم',cat:'body'},
+    {tr:'Kalp',ar:'قلب',cat:'body'},{tr:'Baş',ar:'رأس',cat:'body'},
+    {tr:'Doktor',ar:'طبيب',cat:'jobs'},{tr:'Öğretmen',ar:'معلم',cat:'jobs'},
+    {tr:'Mühendis',ar:'مهندس',cat:'jobs'},{tr:'Polis',ar:'شرطي',cat:'jobs'},
+    {tr:'Mutlu',ar:'سعيد',cat:'feelings'},{tr:'Üzgün',ar:'حزين',cat:'feelings'},
+    {tr:'Yorgun',ar:'متعب',cat:'feelings'},{tr:'Aç',ar:'جائع',cat:'feelings'},
+    {tr:'Korkmuş',ar:'خائف',cat:'feelings'},{tr:'Heyecanlı',ar:'متحمس',cat:'feelings'},
+    {tr:'Ev',ar:'بيت',cat:'places'},{tr:'Okul',ar:'مدرسة',cat:'places'},
+    {tr:'Hastane',ar:'مستشفى',cat:'places'},{tr:'Park',ar:'حديقة',cat:'places'},
+    {tr:'Cami',ar:'مسجد',cat:'places'},{tr:'Havaalanı',ar:'مطار',cat:'places'},
+    {tr:'Güzel',ar:'جميل',cat:'common'},{tr:'Büyük',ar:'كبير',cat:'common'},
+    {tr:'Küçük',ar:'صغير',cat:'common'},{tr:'Sıcak',ar:'حار',cat:'common'},
+    {tr:'Soğuk',ar:'بارد',cat:'common'},{tr:'Gitmek',ar:'الذهاب',cat:'common'},
+    {tr:'Gelmek',ar:'المجيء',cat:'common'},{tr:'Bilmek',ar:'المعرفة',cat:'common'}
+];
+
+const convData = [
+    {title:'🤝 التعارف',lines:[
+        {s:'A',tr:'Merhaba, benim adım Ahmet.',ar:'مرحباً، اسمي أحمد.'},
+        {s:'B',tr:'Memnun oldum. Benim adım Ali.',ar:'سعدت بلقائك. اسمي علي.'},
+        {s:'A',tr:'Nasılsın Ali?',ar:'كيف حالك يا علي؟'},
+        {s:'B',tr:'İyiyim, teşekkürler. Sen nasılsın?',ar:'بخير شكراً. أنت كيف حالك؟'}
+    ]},
+    {title:'☕ في المقهى',lines:[
+        {s:'A',tr:'Hoş geldiniz, ne istersiniz?',ar:'أهلاً، ماذا تطلبون؟'},
+        {s:'B',tr:'Bir çay ve bir kahve lütfen.',ar:'شاي وقهوة من فضلك.'},
+        {s:'A',tr:'Hemen getiriyorum.',ar:'سأحضرهم فوراً.'},
+        {s:'B',tr:'Hesap ne kadar?',ar:'كم الحساب؟'}
+    ]},
+    {title:'🛍️ في السوق',lines:[
+        {s:'A',tr:'Bu ne kadar?',ar:'بكم هذا؟'},
+        {s:'B',tr:'200 Lira.',ar:'200 ليرة.'},
+        {s:'A',tr:'Çok pahalı! İndirim var mı?',ar:'غالي جداً! هل يوجد تخفيض؟'},
+        {s:'B',tr:'Size 180 Lira olur.',ar:'نحسبه لك 180 ليرة.'}
+    ]},
+    {title:'🚕 سؤال عن الطريق',lines:[
+        {s:'A',tr:'Afedersiniz, metro nerede?',ar:'عذراً، أين المترو؟'},
+        {s:'B',tr:'Düz gidin, sonra sağa dönün.',ar:'اذهب مستقيم ثم يميناً.'},
+        {s:'A',tr:'Çok uzak mı?',ar:'هل هو بعيد؟'},
+        {s:'B',tr:'Hayır, beş dakika.',ar:'لا، خمس دقائق.'}
+    ]},
+    {title:'👩‍⚕️ عند الطبيب',lines:[
+        {s:'A',tr:'Günaydın doktor bey.',ar:'صباح الخير يا دكتور.'},
+        {s:'B',tr:'Şikayetiniz nedir?',ar:'ما هي شكواك؟'},
+        {s:'A',tr:'Başım ağrıyor.',ar:'رأسي يؤلمني.'},
+        {s:'B',tr:'İlaç yazacağım. İki gün dinlenin.',ar:'سأكتب لك دواء. استرح يومين.'}
+    ]}
+];
+
+const grammarData = [
+    {t:'1. التوافق الصوتي',c:'الأساس لكل اللواحق. الثنائي (a/e) والرباعي (ı/i/u/ü).'},
+    {t:'2. الجمع -lar/-ler',c:'-lar للثقيل، -ler للخفيف. Arabalar, Evler.'},
+    {t:'3. ترتيب الجملة',c:'فاعل + مفعول + فعل (دائماً في النهاية).'},
+    {t:'4. تليين الكاتشب K,T,Ç,P',c:'تلين إلى Ğ,D,C,B قبل صوتي. Kitap → Kitabı.'},
+    {t:'5. فستقجي شهاب',c:'F,S,T,K,Ç,Ş,H,P → اللواحق C,D,G تصبح Ç,T,K.'},
+    {t:'6. حروف الجر',c:'في (-da/-de)، إلى (-a/-e)، من (-dan/-den).'},
+    {t:'7. الحاضر المستمر -yor',c:'Yapıyorum = أنا أفعل.'},
+    {t:'8. أداة السؤال mı/mi/mu/mü',c:'تكتب منفصلة = هل. Güzel mi?'},
+    {t:'9. النفي',c:'الأسماء: değil. الأفعال: -ma/-me.'},
+    {t:'10. الملكية',c:'Arabam (سيارتي)، Araban (سيارتك)، Arabası (سيارته).'},
+    {t:'11. الماضي الشهودي -di',c:'Geldim = جئت.'},
+    {t:'12. المستقبل -acak/-ecek',c:'Yapacağım = سأفعل.'},
+    {t:'13. الأمر',c:'جذر الفعل: Gel! = تعال!'},
+    {t:'14. الماضي المسموع -miş',c:'Gelmiş = جاء (حسبما سمعت).'},
+    {t:'15. مع/بدون',c:'-ile/-la (مع)، -siz/-sız (بدون).'}
+];
+
+// QUIZ DATA
+const quizSets = {
+    vocab: [
+        {q:'ما معنى "Araba"؟',o:['حافلة','قطار','سيارة','طائرة'],a:2},
+        {q:'"Mutlu" تعني:',o:['حزين','سعيد','غاضب','متعب'],a:1},
+        {q:'ما هي "Hastane"؟',o:['مطار','مستشفى','محطة','مقهى'],a:1},
+        {q:'"Mavi" تعني:',o:['أحمر','أخضر','أسود','أزرق'],a:3},
+        {q:'أي كلمة تعني "طبيب"؟',o:['Öğretmen','Mühendis','Avukat','Doktor'],a:3},
+        {q:'"Sinirli" تصف:',o:['السعادة','الحماس','الغضب','الخوف'],a:2},
+        {q:'"Sıcak" تعني:',o:['بارد','حار','جديد','قديم'],a:1},
+        {q:'"Nine" تعني:',o:['أم','خالة','جدة','أخت'],a:2},
+        {q:'"Asla" تعني:',o:['دائماً','أحياناً','كثيراً','أبداً'],a:3},
+        {q:'"Eski" تعني:',o:['جديد','قديم','جميل','قبيح'],a:1},
+        {q:'"Yeşil" تعني:',o:['أزرق','أصفر','أخضر','برتقالي'],a:2},
+        {q:'"Havaalanı" تعني:',o:['محطة قطار','بريد','مطار','ميناء'],a:2},
+        {q:'"Bugün" تعني:',o:['أمس','غداً','اليوم','الآن'],a:2},
+        {q:'"Bilgisayar" تعني:',o:['هاتف','إنترنت','تطبيق','حاسوب'],a:3},
+        {q:'"Yorgun" تعني:',o:['جائع','عطشان','متعب','سعيد'],a:2},
+        {q:'"Çorba" تعني:',o:['خبز','حساء','جبن','ماء'],a:1},
+        {q:'"Çay" تعني:',o:['قهوة','ماء','شاي','عصير'],a:2},
+        {q:'"Park" تعني:',o:['مدرسة','مستشفى','بنك','حديقة'],a:3},
+        {q:'"Balık" تعني:',o:['دجاج','سمك','لحم','جبن'],a:1},
+        {q:'"Güzel" تعني:',o:['قبيح','جميل','قديم','بارد'],a:1},
+        {q:'"Beyaz" تعني:',o:['أسود','أبيض','رمادي','بني'],a:1},
+        {q:'"Kalp" تعني:',o:['رأس','يد','قلب','عين'],a:2},
+        {q:'"Gelmek" تعني:',o:['الذهاب','المجيء','الأكل','النوم'],a:1},
+        {q:'"Küçük" تعني:',o:['كبير','صغير','طويل','قصير'],a:1},
+        {q:'"Kahve" تعني:',o:['شاي','ماء','قهوة','حليب'],a:2}
+    ],
+    conv: [
+        {q:'ردّاً على "Nasılsın?" تقول:',o:['Teşekkür ederim, iyiyim','Merhaba','Güle güle','İyi günler'],a:0},
+        {q:'لطلب شاي في المقهى:',o:['Bir kahve lütfen','Bir çay lütfen','Hesap ne kadar?','Hoş bulduk'],a:1},
+        {q:'للسؤال عن التخفيض:',o:['Çok ucuz!','İndirim var mı?','Alıyorum','Teşekkürler'],a:1},
+        {q:'للسؤال عن مكان المترو:',o:['Metro ne kadar?','Metro nerede?','Metro uzak mı?','Metro iyi mi?'],a:1},
+        {q:'عند المغادرة تقول:',o:['Hoş geldin','Güle güle','Ben geldim','İyi akşamlar'],a:1},
+        {q:'لحجز غرفة مفردة:',o:['İki kişilik','Tek kişilik oda','Çift kişilik','Oda istiyorum'],a:1},
+        {q:'الطبيب يقول عند فحص الحلق:',o:['Başınız ağrıyor mu?','İlaç yazdım','Boğazınızı açar mısınız?','Ateşiniz var mı?'],a:2},
+        {q:'إذا المقاس صغير تقول:',o:['Büyük geldi','Tam oldu','Bana küçük geldi','Daha ucuz'],a:2},
+        {q:'للسؤال عن الرحلة:',o:['Uçağınız nerede?','Bilet kaç?','Uçağım ne zaman?','Yemek var mı?'],a:2},
+        {q:'ردّاً على "Kolay gelsin":',o:['Güle güle','Teşekkürler','Hoş bulduk','İyi günler'],a:1},
+        {q:'للسؤال عن سعر البنطال:',o:['Pantolon nasıl?','Ne kadar bu?','Pantolon var mı?','Güzel mi?'],a:1},
+        {q:'للسؤال عن طقس الغد:',o:['Yarın hava nasıl?','Bugün hava nasıl?','Sıcak mı?','Yağmur var mı?'],a:0},
+        {q:'إذا كنت جائعاً تقول:',o:['Susuzum','Yorgunum','Açım','Mutluyum'],a:2},
+        {q:'"أنا لا أفهم":',o:['Anlıyorum','Anlamıyorum','Biliyorum','Bilmiyorum'],a:1},
+        {q:'للسؤال عن السعر:',o:['Nasıl?','Nerede?','Ne kadar?','Neden?'],a:2},
+        {q:'للذهاب إلى البيت:',o:['Eve gidiyorum','Evdeyim','Evden geldim','Evde kalacağım'],a:0},
+        {q:'للسؤال عن الحال:',o:['Merhaba','Teşekkürler','Nasılsın?','Güle güle'],a:2},
+        {q:'إذا شعرت بالبرد:',o:['Sıcak','Ilık','Üşüyorum','Güneşli'],a:2},
+        {q:'لطلب الحساب:',o:['Menü lütfen','Hesap lütfen','Su lütfen','Teşekkürler'],a:1},
+        {q:'للترحيب بالضيف:',o:['Güle güle','Hoş geldiniz','Görüşürüz','İyi geceler'],a:1}
+    ],
+    grammar: [
+        {q:'لاحقة جمع "Kitap":',o:['Kitapler','Kitaplar','Kitapda','Kitaptan'],a:1},
+        {q:'تليين الحروف تشمل:',o:['التوافق الصوتي','فستقجي شهاب','K,T,Ç,P','النفي'],a:2},
+        {q:'"Ben geldim" زمنها:',o:['حاضر','مستقبل','ماضي','أمر'],a:2},
+        {q:'فستقجي شهاب تشمل:',o:['K,T,Ç,P','F,S,T,K,Ç,Ş,H,P','A,E,I,O','حروف الجر'],a:1},
+        {q:'ملكية "سيارتي":',o:['Araban','Arabanız','Arabam','Arabası'],a:2},
+        {q:'الفعل في الجملة التركية:',o:['الأول','الوسط','الأخير','حر'],a:2},
+        {q:'"Sınıfta" تطبّق قاعدة:',o:['التليين','الماضي','فستقجي شهاب','الجمع'],a:2},
+        {q:'لاحقة المستقبل:',o:['-yor','-di','-acak/-ecek','-ma/-me'],a:2},
+        {q:'أمر "اذهب" من Gitmek:',o:['Gidiyorum','Gidecek','Gel','Git'],a:3},
+        {q:'لاحقة "في/على":',o:['-a/-e','-dan/-den','-da/-de','-lar/-ler'],a:2},
+        {q:'رابط "لكن":',o:['Ve','Çünkü','Veya','Ama'],a:3},
+        {q:'لاحقة الماضي المسموع:',o:['-yor','-di','-miş','-acak'],a:2},
+        {q:'نفي "gelmek" بالمضارع:',o:['Geliyorum değil','Gelmedi','Gelmiyor','Gelmeyecek'],a:2},
+        {q:'"ailemle" تعني:',o:['بدون عائلتي','مع عائلتي','إلى عائلتي','عن عائلتي'],a:1},
+        {q:'لاحقة "إلى":',o:['-da/-de','-dan/-den','-a/-e','-lı/-li'],a:2},
+        {q:'نفي الماضي "gitmek":',o:['Gitmiyor','Gitmedi','Gitmeyecek','Gitmem'],a:1},
+        {q:'رابط "و":',o:['Ama','Çünkü','Veya','Ve'],a:3},
+        {q:'لاحقة "بدون":',o:['-la','-dan','-siz','-ca'],a:2},
+        {q:'"Okuldan geldim" تعني:',o:['إلى المدرسة','من المدرسة','في المدرسة','مع المدرسة'],a:1},
+        {q:'صيغة "مع":',o:['-da','-e','-ile','-ca'],a:2},
+        {q:'لاحقة النفي في الأفعال:',o:['-lar','-ma/-me','-di','-yor'],a:1},
+        {q:'أداة السؤال "هل":',o:['değil','var','mı/mi/mu/mü','yok'],a:2},
+        {q:'"Evdeyim" تعني:',o:['أنا في البيت','أنا إلى البيت','أنا من البيت','أنا مع البيت'],a:0},
+        {q:'جمع "Ev":',o:['Evin','Evler','Evlar','Evi'],a:1},
+        {q:'"Güzel mü?" خطأ لأن الصواب:',o:['Güzel mi?','Güzel mı?','Güzel mu?','Güzel mü?'],a:0}
+    ]
+};
+
+// ===== NAV =====
+document.querySelectorAll('#mainNav button').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+        document.querySelectorAll('#mainNav button').forEach(b=>b.classList.remove('active'));
+        document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.target).classList.add('active');
+    });
+});
+
+// ===== RENDER =====
+function renderAlpha(){
+    document.getElementById('alphaGrid').innerHTML = alphaData.map(a=>`
+        <div class="letter-card"><div class="big">${a.tr}</div><div class="pron">${a.ar}</div>
+        <div class="ex"><b>${a.ex}</b> (${a.exAr})</div></div>`).join('');
+}
+function renderVocab(data){
+    const g = document.getElementById('vocabGrid');
+    g.innerHTML = data.length ? data.map(v=>`<div class="vocab-card"><div class="top">${v.tr}</div><div class="bot">${v.ar}</div></div>`).join('') : '<p style="grid-column:1/-1;text-align:center;color:#888">لا نتائج</p>';
+}
+function filterVocab(){
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const c = document.getElementById('catFilter').value;
+    renderVocab(vocabData.filter(v=>(v.tr.toLowerCase().includes(q)||v.ar.includes(q))&&(c==='all'||v.cat===c)));
+}
+function renderConv(){
+    document.getElementById('convContainer').innerHTML = convData.map(c=>`
+        <div class="conv-card"><h3>${c.title}</h3>${c.lines.map(l=>`
+        <div class="chat-line"><div class="bubble ${l.s==='A'?'bubble-a':'bubble-b'}">
+        <span>${l.s==='A'?'👤':'🗣️'}</span> <span class="tr">${l.tr}</span><div class="ar">${l.ar}</div>
+        </div></div>`).join('')}</div>`).join('');
+}
+function renderGrammar(){
+    document.getElementById('grammarContainer').innerHTML = grammarData.map(g=>`
+        <div class="grammar-card"><h3>${g.t}</h3><p>${g.c}</p></div>`).join('');
+}
+
+document.getElementById('searchInput').addEventListener('input', filterVocab);
+document.getElementById('catFilter').addEventListener('change', filterVocab);
+
+// ===== QUIZ ENGINE =====
+let qIdx=0, qScore=0, qType='', qSet=[], answered=false;
+const els = {
+    types: document.getElementById('quizTypes'),
+    area: document.getElementById('quizArea'),
+    result: document.getElementById('resultScreen'),
+    chipType: document.getElementById('chipType'),
+    chipQ: document.getElementById('chipQ'),
+    chipScore: document.getElementById('chipScore'),
+    progress: document.getElementById('progressFill'),
+    qText: document.getElementById('qText'),
+    qOpts: document.getElementById('qOptions'),
+    qHint: document.getElementById('qHint'),
+    nextBtn: document.getElementById('nextBtn'),
+    restartBtn: document.getElementById('restartBtn'),
+    retryBtn: document.getElementById('retryBtn'),
+    backBtn: document.getElementById('backBtn'),
+    rCircle: document.getElementById('resultCircle'),
+    rPct: document.getElementById('resultPct'),
+    rMsg: document.getElementById('resultMsg'),
+    rCorrect: document.getElementById('rCorrect'),
+    rWrong: document.getElementById('rWrong'),
+    rTotal: document.getElementById('rTotal')
+};
+
+const typeLabels = {vocab:'📘 مفردات',conv:'💬 محادثات',grammar:'✍️ قواعد'};
+
+function shuffle(arr){ for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];} return arr; }
+
+function startQuiz(type){
+    qType = type; qIdx = 0; qScore = 0; answered = false;
+    qSet = shuffle([...quizSets[type]]);
+    // hide types, show area
+    document.querySelectorAll('.quiz-type-card').forEach(c=>{c.classList.remove('active');if(c.dataset.type===type)c.classList.add('active');});
+    els.types.style.display='none';
+    els.area.classList.add('visible');
+    els.result.classList.remove('visible');
+    els.chipType.textContent = typeLabels[type];
+    loadQ();
+}
+
+function loadQ(){
+    if(qIdx >= qSet.length){ showResult(); return; }
+    answered = false;
+    els.nextBtn.disabled = true;
+    els.chipQ.textContent = `سؤال ${qIdx+1}/${qSet.length}`;
+    els.chipScore.textContent = `✅ ${qScore} صحيح`;
+    els.progress.style.width = Math.round((qIdx/qSet.length)*100)+'%';
+    els.qHint.textContent = 'اختر الإجابة الصحيحة';
+
+    const item = qSet[qIdx];
+    els.qText.textContent = `${qIdx+1}. ${item.q}`;
+    els.qOpts.innerHTML = '';
+    const letters = ['أ','ب','ج','د'];
+    item.o.forEach((opt,i)=>{
+        const div = document.createElement('div');
+        div.className = 'q-opt';
+        div.innerHTML = `<span class="num">${letters[i]}</span><span>${opt}</span>`;
+        div.addEventListener('click',()=>checkAns(i, div, item.a));
+        els.qOpts.appendChild(div);
+    });
+}
+
+function checkAns(idx, el, correct){
+    if(answered) return;
+    answered = true;
+    const all = els.qOpts.querySelectorAll('.q-opt');
+    all.forEach(o=>o.classList.add('disabled'));
+
+    if(idx === correct){
+        el.classList.add('correct');
+        qScore++;
+        els.qHint.textContent = '✅ إجابة صحيحة! أحسنت';
+    } else {
+        el.classList.add('wrong');
+        all[correct].classList.add('correct');
+        els.qHint.textContent = '❌ إجابة خاطئة — الصحيح مُظلّل بالأخضر';
+    }
+    els.chipScore.textContent = `✅ ${qScore} صحيح`;
+    els.nextBtn.disabled = false;
+}
+
+function showResult(){
+    els.area.classList.remove('visible');
+    els.result.classList.add('visible');
+    const pct = Math.round((qScore/qSet.length)*100);
+    els.rPct.textContent = pct+'%';
+    els.rCorrect.textContent = qScore;
+    els.rWrong.textContent = qSet.length - qScore;
+    els.rTotal.textContent = qSet.length;
+    els.progress.style.width = '100%';
+
+    els.rCircle.className = 'result-circle';
+    if(pct>=80){ els.rCircle.classList.add('excellent'); els.rMsg.textContent='🏆 ممتاز! أداء رائع جداً'; }
+    else if(pct>=50){ els.rCircle.classList.add('good'); els.rMsg.textContent='🌟 جيد! واصل التعلم والتدريب'; }
+    else { els.rCircle.classList.add('retry'); els.rMsg.textContent='💪 حاول مجدداً — الممارسة تصنع الكمال'; }
+}
+
+function goBack(){
+    els.area.classList.remove('visible');
+    els.result.classList.remove('visible');
+    els.types.style.display='grid';
+    document.querySelectorAll('.quiz-type-card').forEach(c=>c.classList.remove('active'));
+}
+
+// Events
+document.querySelectorAll('.quiz-type-card').forEach(card=>{
+    card.addEventListener('click',()=>startQuiz(card.dataset.type));
+});
+els.nextBtn.addEventListener('click',()=>{ qIdx++; loadQ(); });
+els.restartBtn.addEventListener('click',()=>startQuiz(qType));
+els.retryBtn.addEventListener('click',()=>startQuiz(qType));
+els.backBtn.addEventListener('click',goBack);
+
+// ===== INIT =====
+window.onload = ()=>{
+    renderAlpha();
+    renderVocab(vocabData);
+    renderConv();
+    renderGrammar();
+};
+</script>
+</body>
+</html>
